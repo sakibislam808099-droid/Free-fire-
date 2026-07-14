@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FREE FIRE ID & TOPUP HUB</title>
+    <style>
+        /* 🌌 গ্লোবাল এবং থিম সেটিংস */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        :root {
+            --panel-bg: rgba(255, 255, 255, 0.75);
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --neon-purple: #8b5cf6;
+            --neon-pink: #ff2a85;
+            --neon-blue: #00f0ff;
+            --price-green: #10b981; 
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            background-color: #0f172a; /* ব্যাকগ্রাউন্ড কালার ডার্ক করা হয়েছে যাতে রঙিন বাবলগুলো সুন্দর ফোটে */
+            color: #f8fafc;
+            min-height: 100vh;
+            padding-bottom: 95px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 🎈 রঙিন বাবল ব্যাকগ্রাউন্ড অ্যানিমেশন */
+        .bg-bubbles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; overflow: hidden; pointer-events: none;
+        }
+        .bg-bubbles li {
+            position: absolute; list-style: none; display: block;
+            background-color: rgba(255, 255, 255, 0.1);
+            bottom: -160px;
+            animation: bubbleUp 25s infinite linear;
+            border-radius: 50%;
+        }
+        /* বিভিন্ন কালার ও সাইজের বাবল */
+        .bg-bubbles li:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-delay: 0s; background: radial-gradient(circle, rgba(0,240,255,0.4) 0%, transparent 70%); }
+        .bg-bubbles li:nth-child(2) { left: 20%; width: 120px; height: 120px; animation-delay: 2s; animation-duration: 17s; background: radial-gradient(circle, rgba(255,42,133,0.4) 0%, transparent 70%); }
+        .bg-bubbles li:nth-child(3) { left: 25%; width: 60px; height: 60px; animation-delay: 4s; background: radial-gradient(circle, rgba(139,92,246,0.4) 0%, transparent 70%); }
+        .bg-bubbles li:nth-child(4) { left: 40%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 22s; background: radial-gradient(circle, rgba(0,240,255,0.3) 0%, transparent 70%); }
+        .bg-bubbles li:nth-child(5) { left: 70%; width: 90px; height: 90px; animation-delay: 7s; background: radial-gradient(circle, rgba(255,42,133,0.3) 0%, transparent 70%); }
+        .bg-bubbles li:nth-child(6) { left: 80%; width: 130px; height: 130px; animation-delay: 3s; animation-duration: 18s; background: radial-gradient(circle, rgba(139,92,246,0.4) 0%, transparent 70%); }
+        .bg-bubbles li:nth-child(7) { left: 32%; width: 110px; height: 110px; animation-delay: 11s; background: radial-gradient(circle, rgba(0,240,255,0.35) 0%, transparent 70%); }
+        .bg-bubbles li:nth-child(8) { left: 55%; width: 70px; height: 70px; animation-delay: 15s; animation-duration: 15s; background: radial-gradient(circle, rgba(255,42,133,0.4) 0%, transparent 70%); }
+        .bg-bubbles li:nth-child(9) { left: 90%; width: 100px; height: 100px; animation-delay: 2s; background: radial-gradient(circle, rgba(139,92,246,0.3) 0%, transparent 70%); }
+        .bg-bubbles li:nth-child(10) { left: 65%; width: 140px; height: 140px; animation-delay: 5s; animation-duration: 20s; background: radial-gradient(circle, rgba(0,240,255,0.4) 0%, transparent 70%); }
+
+        @keyframes bubbleUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; border-radius: 50%; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-1200px) rotate(600deg); opacity: 0; border-radius: 30%; }
+        }
+
+        /* 🎬 স্প্ল্যাশ স্ক্রিন */
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: #0f172a;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 99999; transition: opacity 0.5s ease-out, visibility 0.5s;
+        }
+        .splash-logo-box {
+            width: 150px; height: 150px;
+            border-radius: 24px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+            margin-bottom: 20px;
+            animation: pulseLogo 2s infinite ease-in-out;
+        }
+        .splash-logo-box img { width: 100%; height: 100%; object-fit: cover; }
+        .splash-title { font-size: 1.8rem; font-weight: 900; color: #ffffff; margin-bottom: 5px; font-style: italic; }
+        .splash-title span { color: var(--neon-pink); }
+        .splash-loader {
+            width: 40px; height: 40px;
+            border: 4px solid #1e293b; border-top: 4px solid var(--neon-purple);
+            border-radius: 50%; animation: spinLoader 1s linear infinite;
+            margin-top: 20px;
+        }
+        @keyframes pulseLogo {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); box-shadow: 0 15px 40px rgba(255, 42, 133, 0.5); }
+            100% { transform: scale(1); }
+        }
+        @keyframes spinLoader { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* 📱 মেইন কন্টেইনার */
+        .main-content { max-width: 480px; margin: 0 auto; padding: 16px; position: relative; z-index: 10; display: none; }
+        .active-view { display: block !important; }
+
+        /* ⚡ অ্যাপ হেডার */
+        .app-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 6px; margin-bottom: 12px; }
+        .header-brand { display: flex; flex-direction: column; }
+        .app-title { font-size: 1.5rem; font-weight: 900; font-style: italic; letter-spacing: 0.5px; color: #ffffff; }
+        .app-title span { color: var(--neon-pink); text-shadow: 0 0 10px rgba(255,42,133,0.4); } 
+        .app-subtitle { font-size: 0.65rem; color: #00f0ff; text-transform: uppercase; letter-spacing: 2px; font-weight: bold; margin-top: -2px; }
+        
+        .header-actions { display: flex; align-items: center; gap: 10px; }
+        .order-nav-btn { background: rgba(139, 92, 246, 0.2); border: 1px solid var(--neon-purple); padding: 8px 14px; border-radius: 12px; color: #fff; font-weight: bold; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+
+        /* 🔍 সার্চ বক্স */
+        .search-wrapper { position: relative; margin-bottom: 20px; width: 100%; }
+        .search-box {
+            width: 100%; padding: 15px 20px 15px 48px; background: rgba(30, 41, 59, 0.85); 
+            border: 2px solid rgba(139, 92, 246, 0.3); border-radius: 16px; color: #ffffff; font-size: 0.9rem; outline: none; transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); backdrop-filter: blur(5px);
+        }
+        .search-box:focus { border-color: var(--neon-purple); box-shadow: 0 0 15px rgba(139, 92, 246, 0.4); }
+        .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--neon-blue); font-size: 1.1rem; }
+
+        /* 🖼️ ব্যানার স্লাইডার */
+        .marquee-container {
+            width: 100%; overflow: hidden; background: #1e293b;
+            border: 2px solid var(--neon-purple); border-radius: 18px; margin-bottom: 22px; display: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3); position: relative;
+        }
+        .marquee-title { 
+            position: absolute; top: 12px; left: 12px; z-index: 10;
+            font-size: 0.65rem; font-weight: 900; color: #fff; background: var(--neon-pink);
+            text-transform: uppercase; padding: 4px 10px; border-radius: 6px;
+        }
+        .marquee-wrapper { width: 100%; overflow: hidden; border-radius: 18px; }
+        .marquee-text { display: flex; width: 100%; transition: transform 0.5s ease; }
+        .banner-banner-img { min-width: 100%; max-width: 100%; height: 180px; object-fit: cover; cursor: pointer; }
+
+        .section-heading { font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #ffffff; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+        .section-heading span { color: var(--neon-pink); }
+
+        /* 🟥 ২ কলামের গ্রিড লেআউট */
+        .grid-layout { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .no-posts { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: 30px; grid-column: span 2; }
+
+        /* 💳 প্রিমিয়াম কার্ড ডিজাইন */
+        .premium-card {
+            background: var(--card-bg); border-radius: 18px; overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1); position: relative; display: flex; flex-direction: column;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2); backdrop-filter: blur(10px); transition: 0.2s;
+        }
+        .premium-card:active { border-color: var(--neon-purple); transform: scale(0.98); }
+
+        /* ব্যাজ সেটিংস */
+        .level-badge { position: absolute; top: 12px; left: 12px; background: rgba(15, 23, 42, 0.85); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.68rem; font-weight: 900; z-index: 5; }
+        .topup-badge { position: absolute; top: 12px; left: 12px; background: linear-gradient(135deg, #00f0ff, #0088cc); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.68rem; font-weight: 900; z-index: 5; }
+        .sold-badge { position: absolute; top: 12px; right: 12px; background: var(--neon-pink); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.68rem; font-weight: 900; z-index: 5; }
+
+        /* ইমেজ বক্স সাইজ */
+        .img-container { width: 100%; height: 145px; background: #1e293b; position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* ডায়মন্ড ছবির ফিটিং */
+        .img-container.topup-img-fit { background: #1e293b; }
+        .img-container.topup-img-fit img { width: 85%; height: 85%; object-fit: contain; filter: drop-shadow(0 5px 10px rgba(0,240,255,0.4)); }
+
+        .card-inner { display: flex; flex-direction: column; height: 100%; }
+        .card-inner.is-sold-out .img-container::after {
+            content: 'SOLD OUT'; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.85); color: var(--neon-pink); font-size: 1.1rem; font-weight: 900; display: flex; justify-content: center; align-items: center;
+        }
+
+        .card-info-bar { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; justify-content: space-between; }
+        .card-meta-details { font-size: 0.75rem; color: #94a3b8; display: flex; flex-direction: column; gap: 2px; }
+        .card-meta-details div { display: flex; justify-content: space-between; }
+        .card-meta-details span { color: #ffffff; font-weight: 600; }
+        .card-bottom-row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+        .card-price { font-size: 1.15rem; font-weight: 900; color: var(--price-green); }
+        
+        /* অ্যাকশন বাটন */
+        .view-btn { background: linear-gradient(135deg, var(--neon-purple), #6366f1); border: none; color: #fff; width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; }
+        .view-btn.topup-blue-btn { background: linear-gradient(135deg, #00f0ff, #0088cc); }
+
+        /* 🤝 সেল আইডি পেজ */
+        .sell-container { background: rgba(30, 41, 59, 0.7); border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 35px 20px; text-align: center; margin-top: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.2); backdrop-filter: blur(10px); }
+        .sell-icon { font-size: 3.5rem; margin-bottom: 12px; display: inline-block; }
+        .sell-title { font-size: 1.4rem; font-weight: 900; margin-bottom: 10px; color: #fff; }
+        .sell-desc { font-size: 0.88rem; color: #94a3b8; line-height: 1.6; margin-bottom: 25px; }
+        .btn-contact { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px; border-radius: 14px; text-decoration: none; color: #fff; font-weight: bold; font-size: 1rem; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .btn-contact-tg { background: linear-gradient(135deg, #0088cc, #005580); }
+        .btn-contact-wa { background: linear-gradient(135deg, #25d366, #1a9447); }
+
+        /* 👤 প্রোফাইল পেজ স্টাইল */
+        .profile-card {
+            background: linear-gradient(135deg, #1e1b4b, #311042);
+            border: 2px solid var(--neon-purple);
+            border-radius: 24px; padding: 25px 20px; text-align: center;
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+            margin-bottom: 20px; position: relative; overflow: hidden;
+        }
+        .profile-card::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(0,240,255,0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .profile-avatar-box {
+            width: 90px; height: 90px; border-radius: 50%;
+            border: 3px solid var(--neon-blue); padding: 3px;
+            margin: 0 auto 12px auto; box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+            background: #0f172a; overflow: hidden;
+        }
+        .profile-avatar-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .profile-name { font-size: 1.3rem; font-weight: 900; color: #fff; letter-spacing: 0.5px; }
+        .profile-tag { font-size: 0.75rem; color: var(--neon-blue); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+        
+        /* ওয়ালেট ও ব্যালেন্স গ্রিড */
+        .wallet-container {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;
+        }
+        .wallet-box {
+            background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px; padding: 15px; text-align: center; backdrop-filter: blur(5px);
+        }
+        .wallet-box-title { font-size: 0.75rem; color: #94a3b8; font-weight: bold; text-transform: uppercase; margin-bottom: 4px; }
+        .wallet-box-value { font-size: 1.3rem; font-weight: 900; }
+        .val-balance { color: var(--price-green); }
+        .val-orders { color: var(--neon-pink); }
+
+        /* প্রোফাইল মেনু অপশন */
+        .profile-menu-list { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        .profile-menu-item {
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 14px 18px; border-radius: 14px; color: #fff; text-decoration: none;
+            font-size: 0.9rem; font-weight: 600; transition: 0.2s; cursor: pointer;
+        }
+        .profile-menu-item:active { background: rgba(139, 92, 246, 0.2); border-color: var(--neon-purple); }
+
+        /* 📱 বটম নেভিগেশন */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 76px;
+            background: rgba(15, 23, 42, 0.85); border-top: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex; justify-content: space-around; align-items: center; z-index: 5000; backdrop-filter: blur(15px);
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+        .nav-item {
+            flex: 1; height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+            color: #94a3b8; cursor: pointer; font-size: 0.72rem; font-weight: 800; transition: 0.3s;
+        }
+        .nav-item.active { color: #ffffff; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; margin: 0 4px; }
+        .nav-icon { font-size: 1.25rem; }
+
+        /* 📋 স্লাইড আপ পপআপ উইন্ডো */
+        .details-page { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(15, 23, 42, 0.7); z-index: 10000; display: none; backdrop-filter: blur(8px); }
+        .details-container { 
+            max-width: 480px; margin: 0 auto; background: #0f172a; height: 85vh; position: fixed; bottom: -100%; left: 0; right: 0;
+            border-radius: 28px 28px 0 0; border-top: 4px solid var(--neon-purple); overflow-y: auto; transition: bottom 0.4s cubic-bezier(0.25, 1, 0.5, 1); padding-bottom: 35px;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.3); color: #fff;
+        }
+        .details-page.slide-open .details-container { bottom: 0; }
+        .drag-handle { width: 40px; height: 5px; background: rgba(255,255,255,0.2); border-radius: 10px; margin: 14px auto; }
+        .details-nav { display: flex; justify-content: space-between; align-items: center; padding: 0 20px 14px 20px; border-bottom: 1px solid #1e293b; }
+        .back-circle { width: 34px; height: 34px; background: #1e293b; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; cursor: pointer; }
+        
+        .slider-box-container { position: relative; width: 100%; height: 230px; background: #1e293b; overflow: hidden; border-radius: 16px; margin-top: 15px; border: 1px solid #334155; }
+        .slider-box { width: 100%; height: 100%; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+        .slider-box::-webkit-scrollbar { display: none; }
+        .slider-box img { min-width: 100%; height: 100%; object-fit: contain; scroll-snap-align: start; }
+
+        .details-body { padding: 20px; }
+        .desc-box { background: #1e293b; border: 1px solid #334155; padding: 15px; border-radius: 14px; line-height: 1.6; color: #cbd5e1; font-size: 0.9rem; margin-bottom: 22px; }
+        
+        /* 📝 ফর্ম */
+        .order-form { background: #1e293b; border: 2px solid rgba(0,240,255,0.3); padding: 15px; border-radius: 16px; margin-top: 15px; text-align: left; }
+        .order-form h4 { font-size: 0.95rem; color: #fff; margin-bottom: 12px; border-bottom: 1px dashed #334155; padding-bottom: 6px; }
+        .input-group { margin-bottom: 12px; }
+        .input-group label { display: block; font-size: 0.78rem; color: #94a3b8; margin-bottom: 4px; font-weight: bold; }
+        .input-group input { width: 100%; padding: 12px; background: #0f172a; border: 1px solid #475569; border-radius: 10px; color: #fff; outline: none; font-weight: 600; }
+        .input-group input:focus { border-color: var(--neon-purple); }
+
+        /* 🔔 সাকসেস পপআপ */
+        .alert-popup { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.7); z-index: 20000; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
+        .alert-box { background: #0f172a; border: 3px solid var(--price-green); border-radius: 24px; padding: 30px 20px; text-align: center; max-width: 380px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.5); color: #fff; }
+        .alert-icon { font-size: 3rem; color: var(--price-green); margin-bottom: 15px; display: block; }
+        .alert-msg { font-size: 0.95rem; line-height: 1.6; color: #cbd5e1; margin-bottom: 20px; font-weight: 500; }
+        .alert-btn { padding: 12px 35px; background: var(--price-green); color: #fff; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; font-size: 0.9rem; }
+
+        /* 🔒 অ্যাডমিন কন্ট্রোল সেন্টার */
+        #admin-panel { max-width: 480px; margin: 0 auto; background: #0f172a; padding: 20px; display: none; padding-bottom: 100px; border: 1px solid #1e293b; min-height: 100vh; color: #fff; }
+        .admin-tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid #1e293b; padding-bottom: 10px; }
+        .admin-tab-btn { flex: 1; padding: 11px; background: #1e293b; border: 1px solid #334155; color: #94a3b8; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
+        .admin-tab-btn.active { background: var(--neon-purple); border-color: var(--neon-purple); color: #fff; }
+        
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 6px; font-weight: bold; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; background: #1e293b; border: 1px solid #334155; border-radius: 12px; color: #fff; outline: none; }
+        
+        /* ডাইনামিক ইমেজের স্টাইল */
+        .img-input-container { display: flex; flex-direction: column; gap: 8px; }
+        .img-input-row { display: flex; gap: 8px; align-items: center; }
+        .img-input-row input { flex: 1; }
+        .dynamic-img-btn { width: 44px; height: 44px; border: none; border-radius: 12px; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .btn-add-field { background: var(--price-green); }
+        .btn-add-field:active { background: #059669; }
+        .btn-remove-field { background: #ef4444; }
+        .btn-remove-field:active { background: #dc2626; }
+
+        .submit-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); border: none; color: #fff; font-weight: bold; border-radius: 12px; cursor: pointer; text-transform: uppercase; }
+        
+        .manage-title { font-size: 1rem; font-weight: bold; margin: 25px 0 12px 0; color: #fff; display: flex; justify-content: space-between; border-bottom: 1px solid #1e293b; padding-bottom: 6px; }
+        .manage-item { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 14px; border-radius: 16px; margin-bottom: 10px; border: 1px solid #334155; color: #fff; }
+        .manage-btns { display: flex; gap: 6px; }
+        .manage-btns button { padding: 6px 12px; border: none; border-radius: 8px; font-size: 0.75rem; font-weight: bold; cursor: pointer; color: #fff; }
+        .btn-status-pending { background: #eab308; color: #000; }
+        .btn-status-success { background: #22c55e; color: #fff; }
+        .btn-del { background: #ef4444; }
+    </style>
+</head>
+<body>
+
+    <!-- 🎈 লাইভ রঙিন বাবল কন্টেইনার -->
+    <ul class="bg-bubbles">
+        <li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <!-- 🎬 স্প্ল্যাশ স্ক্রিন -->
+    <div id="splash-screen">
+        <div class="splash-logo-box">
+            <img src="https://i.postimg.cc/Hk5TXLFB/images-(1).jpg" alt="Logo">
+        </div>
+        <div class="splash-title">FREE FIRE <span>ID HUB</span></div>
+        <div class="splash-loader"></div>
+    </div>
+
+    <!-- 📱 ফিক্সড ৪-বাটন বটম নেভিগেশন -->
+    <div class="bottom-nav" id="bottomNav" style="display: none;">
+        <div class="nav-item active" id="navMarket" onclick="switchMainTab('market')">
+            <span class="nav-icon">🛒</span>
+            <span>Market</span>
+        </div>
+        <div class="nav-item" id="navTopup" onclick="switchMainTab('topup')">
+            <span class="nav-icon">💎</span>
+            <span>Topup</span>
+        </div>
+        <div class="nav-item" id="navSell" onclick="switchMainTab('sell')">
+            <span class="nav-icon">🤝</span>
+            <span>Sell ID</span>
+        </div>
+        <div class="nav-item" id="navProfile" onclick="switchMainTab('profile')">
+            <span class="nav-icon">👤</span>
+            <span>Profile</span>
+        </div>
+    </div>
+
+    <!-- 🛒 ১. মার্কেটপ্লেস পেজ -->
+    <div class="main-content" id="market-view">
+        <div class="app-header">
+            <div class="header-brand">
+                <div class="app-title">FREE FIRE <span>ID HUB</span></div>
+                <div class="app-subtitle">Ultra Premium Store</div>
+            </div>
+            <div class="header-actions">
+                <button class="order-nav-btn" onclick="switchMainTab('orders')">📋 Orders</button>
+            </div>
+        </div>
+
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="universalSearch" class="search-box" placeholder="লেভেল বা দাম লিখে খুঁজুন...">
+        </div>
+
+        <div class="marquee-container" id="marqueeContainer">
+            <div class="marquee-title">🔥 HOT DEAL</div>
+            <div class="marquee-wrapper"><div class="marquee-text" id="marqueeText"></div></div>
+        </div>
+
+        <div class="section-heading">✨ Featured <span>IDs</span></div>
+        <div class="grid-layout" id="cardContainer"></div>
+        <div class="no-posts" id="noPostMessage">কোনো আইডি বর্তমানে স্টকে নেই!</div>
+    </div>
+
+    <!-- 💎 ২. টপ আপ সেকশন -->
+    <div class="main-content" id="topup-view">
+        <div class="app-header">
+            <div class="header-brand">
+                <div class="app-title">DIAMOND <span>TOPUP</span></div>
+                <div class="app-subtitle">Instant & Safe Delivery</div>
+            </div>
+            <div class="header-actions">
+                <button class="order-nav-btn" onclick="switchMainTab('orders')">📋 Orders</button>
+            </div>
+        </div>
+
+        <div class="section-heading">💎 Available <span>Packages</span></div>
+        <div class="grid-layout" id="topupContainer"></div>
+        <div class="no-posts" id="noTopupMessage">কোনো ডায়মন্ড প্যাকেজ উপলব্ধ নেই!</div>
+    </div>
+
+    <!-- 🤝 ৩. আইডি বিক্রি করার পেজ -->
+    <div class="main-content" id="sell-view">
+        <div class="app-header">
+            <div class="header-brand">
+                <div class="app-title">SELL <span>ACCOUNT</span></div>
+                <div class="app-subtitle">Direct Contact Owner</div>
+            </div>
+        </div>
+        <div class="sell-container">
+            <span class="sell-icon">🤝</span>
+            <h3 class="sell-title">আপনার আইডিটি বিক্রি করতে চান?</h3>
+            <p class="sell-desc">নিরাপদ ও দ্রুততম সময়ে ভালো দামে আপনার ফ্রি ফায়ার আইডি বিক্রি করতে আমাদের সাথে যোগাযোগ করুন।</p>
+            <a href="https://t.me/YourTelegram" target="_blank" class="btn-contact btn-contact-tg">Telegram মেসেজ দিন</a>
+            <a href="https://wa.me/8801700000000" target="_blank" class="btn-contact btn-contact-wa">WhatsApp মেসেজ দিন</a>
+        </div>
+    </div>
+
+    <!-- 👤 ৪. ইউজার প্রোফাইল পেজ -->
+    <div class="main-content" id="profile-view">
+        <div class="app-header">
+            <div class="header-brand">
+                <div class="app-title">USER <span>PROFILE</span></div>
+                <div class="app-subtitle">Your Personal Dashboard</div>
+            </div>
+        </div>
+
+        <!-- প্রিমিয়াম প্রোফাইল কার্ড -->
+        <div class="profile-card">
+            <div class="profile-avatar-box">
+                <img id="userAvatar" src="https://i.postimg.cc/Hk5TXLFB/images-(1).jpg" alt="User Avatar">
+            </div>
+            <div class="profile-name" id="profileUserName">Telegram User</div>
+            <div class="profile-tag">Verified Customer</div>
+
+            <!-- ব্যালেন্স এবং মোট অর্ডার বক্স -->
+            <div class="wallet-container">
+                <div class="wallet-box">
+                    <div class="wallet-box-title">মোট ব্যালেন্স</div>
+                    <div class="wallet-box-value val-balance">৳<span id="profileBalance">0.00</span></div>
+                </div>
+                <div class="wallet-box">
+                    <div class="wallet-box-title">মোট অর্ডার</div>
+                    <div class="wallet-box-value val-orders"><span id="profileTotalOrders">0</span>টি</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- কুইক লিংকস -->
+        <div class="section-heading">⚙️ Quick <span>Links</span></div>
+        <div class="profile-menu-list">
+            <div class="profile-menu-item" onclick="switchMainTab('orders')">
+                <span>📋 আমার অর্ডার হিস্ট্রি</span>
+                <span>➔</span>
+            </div>
+            <div class="profile-menu-item" onclick="switchMainTab('topup')">
+                <span>💎 ডায়মন্ড টপ-আপ করুন</span>
+                <span>➔</span>
+            </div>
+            <a href="https://t.me/YourTelegramSupport" target="_blank" class="profile-menu-item">
+                <span>🎧 ২৪/৭ লাইভ সাপোর্ট</span>
+                <span>➔</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 📋 ৫. অর্ডার ট্র্যাকিং পেজ -->
+    <div class="main-content" id="orders-view">
+        <div class="app-header">
+            <div class="header-brand">
+                <div class="app-title">YOUR <span>ORDERS</span></div>
+                <div class="app-subtitle">Live Status Tracking</div>
+            </div>
+            <button class="order-nav-btn" onclick="switchMainTab('market')">✕ Close</button>
+        </div>
+        <div id="customerOrderList" style="display: flex; flex-direction: column; gap: 12px;"></div>
+    </div>
+
+    <!-- 📋 ৬. প্রিমিয়াম পপআপ উইন্ডো -->
+    <div class="details-page" id="detailsPage">
+        <div class="details-container">
+            <div class="drag-handle"></div>
+            <div class="details-nav">
+                <div class="back-circle" id="btnPageBack">✕</div>
+                <span id="modalStockStatus" style="font-weight:900; font-size:0.85rem;"></span>
+            </div>
+            <div style="padding: 0 20px;" id="modalDynamicBody"></div>
+        </div>
+    </div>
+
+    <!-- 🔔 ৭. সফল অর্ডারের পপআপ মেসেজ -->
+    <div class="alert-popup" id="successAlert">
+        <div class="alert-box">
+            <span class="alert-icon">✔</span>
+            <div class="alert-msg">আপনার অর্ডারটি সফলভাবে পেন্ডিং-এ চলে গেছে! পেমেন্ট ট্রানজেকশন যাচাই করে আগামী ২৪ ঘণ্টার ভিতরে আপনার আইডিতে ডায়মন্ড চলে যাবে। ধন্যবাদ!</div>
+            <button class="alert-btn" onclick="closeAlertPopup()">ঠিক আছে</button>
+        </div>
+    </div>
+
+    <!-- 🔒 ৮. অ্যাডমিন কন্ট্রোল সেন্টার -->
+    <div id="admin-panel">
+        <div class="app-header">
+            <div class="app-title" style="color:var(--neon-pink);">Admin Control Center</div>
+            <button class="submit-btn" style="width:auto; padding: 6px 15px;" onclick="exitAdmin()">Exit Panel</button>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="admin-tab-btn active" id="tabBtnId" onclick="switchAdminTab('id')">ID Post</button>
+            <button class="admin-tab-btn" id="tabBtnTopup" onclick="switchAdminTab('topup')">Diamond Post</button>
+            <button class="admin-tab-btn" id="tabBtnOrders" onclick="switchAdminTab('orders')">Orders Info</button>
+        </div>
+        
+        <form id="addIdForm">
+            <div class="form-group">
+                <label>ছবির লিংক সমূহ (URLs)</label>
+                <div class="img-input-container" id="imgFieldsContainer">
+                    <div class="img-input-row">
+                        <input type="url" class="id-img-url-input" placeholder="ছবির লিংক (URL) দিন" required>
+                        <button type="button" class="dynamic-img-btn btn-add-field" onclick="addImageInputField()">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group" style="display:flex; gap:10px; align-items:center;">
+                <input type="checkbox" id="idIsVip" style="width:20px; height:20px;"><label for="idIsVip" style="margin:0; color:var(--neon-purple);">এটি ব্যানার স্লাইডারে দেখান (Hot Deal)</label>
+            </div>
+            <div class="form-group"><label>স্টক অবস্থা</label><select id="idStockStatus"><option value="available">Available</option><option value="sold">SOLD OUT</option></select></div>
+            <div class="form-group"><label>লেভেল</label><input type="number" id="idLevel" required></div>
+            <div class="form-group"><label>দাম</label><input type="text" id="idPrice" required></div>
+            <div class="form-group"><label>লাইক সংখ্যা</label><input type="text" id="idLikes" required></div>
+            <div class="form-group"><label>র‍্যাঙ্ক</label><input type="text" id="idRank" required></div>
+            <div class="form-group"><label>ডেসক্রিপশন</label><textarea id="idDesc" rows="2" required></textarea></div>
+            <div class="form-group"><label>হোয়াটসঅ্যাপ নম্বর</label><input type="text" id="idWhatsapp" required></div>
+            <div class="form-group"><label>টেলিগ্রাম ইউজার</label><input type="text" id="idTelegram" required></div>
+            <button type="submit" class="submit-btn">আইডি পোস্ট করুন 🚀</button>
+        </form>
+
+        <form id="addTopupForm" style="display:none;">
+            <div class="form-group"><label>প্যাকেজের নাম</label><input type="text" id="diaName" required></div>
+            <div class="form-group"><label>ডায়মন্ডের পরিমাণ</label><input type="text" id="diaCount" required></div>
+            <div class="form-group"><label>দাম</label><input type="text" id="diaPrice" required></div>
+            <div class="form-group"><label>প্যাকেজ ছবির লিংক (URL)</label><input type="url" id="diaImgUrl" required></div>
+            <button type="submit" class="submit-btn" style="background:linear-gradient(135deg, var(--neon-blue), var(--neon-purple));">ডায়মন্ড পোস্ট করুন 💎</button>
+        </form>
+
+        <div id="adminManagementLists">
+            <div class="manage-title" id="adminListTitle">পোস্ট ও অর্ডার লিস্ট</div>
+            <div id="adminDynamicList"></div>
+        </div>
+    </div>
+
+    <!-- 🧠 জাভাস্ক্রিপ্ট ইঞ্জিন -->
+    <script>
+        window.addImageInputField = function() {
+            const container = document.getElementById('imgFieldsContainer');
+            const newRow = document.createElement('div');
+            newRow.className = 'img-input-row';
+            newRow.innerHTML = `
+                <input type="url" class="id-img-url-input" placeholder="ছবির লিংক (URL) দিন" required>
+                <button type="button" class="dynamic-img-btn btn-remove-field" onclick="removeImageInputField(this)">-</button>
+            `;
+            container.appendChild(newRow);
+        }
+
+        window.removeImageInputField = function(button) {
+            button.closest('.img-input-row').remove();
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            let savedPosts = JSON.parse(localStorage.getItem('ff_posts_v4')) || [];
+            let savedTopups = JSON.parse(localStorage.getItem('ff_topups_v4')) || [];
+            let savedOrders = JSON.parse(localStorage.getItem('ff_orders_v4')) || [];
+            // অ্যাডমিন প্যানেল থেকে মুছে ফেলা অর্ডারের ট্র্যাকিং আইডি রাখার অ্যারে
+            let hiddenAdminOrders = JSON.parse(localStorage.getItem('admin_hidden_orders_v4')) || [];
+
+            let activeAdminTab = 'id';
+            let bannerTimer = null;
+
+            function initTelegramUser() {
+                if (window.Telegram && window.Telegram.WebApp) {
+                    const webApp = window.Telegram.WebApp;
+                    webApp.ready();
+                    webApp.expand();
+                    
+                    const user = webApp.initDataUnsafe ? webApp.initDataUnsafe.user : null;
+                    if (user) {
+                        document.getElementById('profileUserName').innerText = (user.first_name + " " + (user.last_name || "")).trim();
+                        if (user.photo_url) {
+                            document.getElementById('userAvatar').src = user.photo_url;
+                        }
+                    }
+                }
+            }
+
+            setTimeout(function() {
+                const splash = document.getElementById('splash-screen');
+                splash.style.opacity = '0';
+                splash.style.visibility = 'hidden';
+                
+                document.getElementById('market-view').classList.add('active-view');
+                document.getElementById('bottomNav').style.display = 'flex';
+                initTelegramUser();
+                renderApp();
+            }, 3000);
+
+            window.switchMainTab = function(tabName) {
+                document.querySelectorAll('.main-content').forEach(view => view.classList.remove('active-view'));
+                document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+                
+                if(tabName === 'market') {
+                    document.getElementById('market-view').classList.add('active-view');
+                    document.getElementById('navMarket').classList.add('active');
+                } else if(tabName === 'topup') {
+                    document.getElementById('topup-view').classList.add('active-view');
+                    document.getElementById('navTopup').classList.add('active');
+                } else if(tabName === 'sell') {
+                    document.getElementById('sell-view').classList.add('active-view');
+                    document.getElementById('navSell').classList.add('active');
+                } else if(tabName === 'profile') {
+                    document.getElementById('profile-view').classList.add('active-view');
+                    document.getElementById('navProfile').classList.add('active');
+                    updateProfileStats();
+                } else if(tabName === 'orders') {
+                    document.getElementById('orders-view').classList.add('active-view');
+                    renderCustomerOrders();
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function updateProfileStats() {
+                document.getElementById('profileTotalOrders').innerText = savedOrders.length;
+                let currentBalance = localStorage.getItem('user_wallet_balance') || "0.00";
+                document.getElementById('profileBalance').innerText = parseFloat(currentBalance).toFixed(2);
+            }
+
+            const universalSearch = document.getElementById('universalSearch');
+            universalSearch.addEventListener('input', function () {
+                if (this.value.trim().toUpperCase() === 'RXGAMING') {
+                    this.value = '';
+                    document.querySelectorAll('.main-content').forEach(view => view.classList.remove('active-view'));
+                    document.getElementById('bottomNav').style.display = 'none';
+                    document.getElementById('admin-panel').style.display = 'block';
+                    renderAdminList();
+                } else {
+                    applyIdSearchFilter();
+                }
+            });
+
+            window.exitAdmin = function() {
+                document.getElementById('admin-panel').style.display = 'none';
+                document.getElementById('bottomNav').style.display = 'flex';
+                switchMainTab('market');
+                renderApp();
+            }
+
+            window.switchAdminTab = function(tab) {
+                activeAdminTab = tab;
+                document.getElementById('tabBtnId').classList.remove('active');
+                document.getElementById('tabBtnTopup').classList.remove('active');
+                document.getElementById('tabBtnOrders').classList.remove('active');
+                
+                document.getElementById('addIdForm').style.display = 'none';
+                document.getElementById('addTopupForm').style.display = 'none';
+
+                if(tab === 'id') {
+                    document.getElementById('tabBtnId').classList.add('active');
+                    document.getElementById('addIdForm').style.display = 'block';
+                } else if(tab === 'topup') {
+                    document.getElementById('tabBtnTopup').classList.add('active');
+                    document.getElementById('addTopupForm').style.display = 'block';
+                } else if(tab === 'orders') {
+                    document.getElementById('tabBtnOrders').classList.add('active');
+                }
+                renderAdminList();
+            }
+
+            document.getElementById('addIdForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const imgInputs = document.querySelectorAll('.id-img-url-input');
+                const imagesArray = Array.from(imgInputs).map(inp => inp.value.trim()).filter(val => val !== '');
+
+                const newId = {
+                    id: Date.now(),
+                    img: imagesArray[0] || "",
+                    images: imagesArray,
+                    isVip: document.getElementById('idIsVip').checked,
+                    status: document.getElementById('idStockStatus').value,
+                    level: document.getElementById('idLevel').value,
+                    price: document.getElementById('idPrice').value,
+                    likes: document.getElementById('idLikes').value,
+                    rank: document.getElementById('idRank').value,
+                    desc: document.getElementById('idDesc').value,
+                    whatsapp: document.getElementById('idWhatsapp').value,
+                    telegram: document.getElementById('idTelegram').value.replace('@', '')
+                };
+                savedPosts.push(newId);
+                localStorage.setItem('ff_posts_v4', JSON.stringify(savedPosts));
+                alert('আইডি সফলভাবে পোস্ট হয়েছে!');
+                this.reset();
+                
+                document.getElementById('imgFieldsContainer').innerHTML = `
+                    <div class="img-input-row">
+                        <input type="url" class="id-img-url-input" placeholder="ছবির লিংক (URL) দিন" required>
+                        <button type="button" class="dynamic-img-btn btn-add-field" onclick="addImageInputField()">+</button>
+                    </div>
+                `;
+                renderApp();
+            });
+
+            document.getElementById('addTopupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const newTopup = {
+                    id: Date.now(),
+                    name: document.getElementById('diaName').value,
+                    diamonds: document.getElementById('diaCount').value,
+                    price: document.getElementById('diaPrice').value,
+                    img: document.getElementById('diaImgUrl').value
+                };
+                savedTopups.push(newTopup);
+                localStorage.setItem('ff_topups_v4', JSON.stringify(savedTopups));
+                alert('ডায়মন্ড প্যাকেজ সফলভাবে যুক্ত করা হয়েছে!');
+                this.reset();
+                renderApp();
+            });
+
+            function renderApp() {
+                const cardContainer = document.getElementById('cardContainer');
+                const topupContainer = document.getElementById('topupContainer');
+                const marqueeText = document.getElementById('marqueeText');
+                const marqueeContainer = document.getElementById('marqueeContainer');
+
+                cardContainer.innerHTML = '';
+                topupContainer.innerHTML = '';
+                marqueeText.innerHTML = '';
+                if(bannerTimer) clearInterval(bannerTimer);
+
+                if(savedPosts.length === 0) {
+                    document.getElementById('noPostMessage').style.display = 'block';
+                    marqueeContainer.style.display = 'none';
+                } else {
+                    document.getElementById('noPostMessage').style.display = 'none';
+                    
+                    const vipPosts = savedPosts.filter(p => p.isVip && p.status !== 'sold');
+                    if(vipPosts.length === 0) {
+                        marqueeContainer.style.display = 'none';
+                    } else {
+                        marqueeContainer.style.display = 'block';
+                        vipPosts.forEach(post => {
+                            const img = document.createElement('img');
+                            img.className = 'banner-banner-img';
+                            img.src = post.img;
+                            img.onclick = () => openDetailsPage(post.id, 'id');
+                            marqueeText.appendChild(img);
+                        });
+                    }
+
+                    savedPosts.forEach(post => {
+                        const isSold = post.status === 'sold';
+                        const card = document.createElement('div');
+                        card.className = 'premium-card';
+                        card.setAttribute('data-search', `${post.level} ${post.price} ${post.rank}`.toLowerCase());
+                        card.innerHTML = `
+                            <div class="card-inner ${isSold ? 'is-sold-out' : ''}">
+                                <div class="level-badge">Lv. ${post.level}</div>
+                                ${isSold ? '<div class="sold-badge">SOLD</div>' : ''}
+                                <div class="img-container"><img src="${post.img}"></div>
+                                <div class="card-info-bar">
+                                    <div class="card-meta-details">
+                                        <div>Likes: <span>${post.likes}</span></div>
+                                        <div>Rank: <span>${post.rank}</span></div>
+                                    </div>
+                                    <div class="card-bottom-row">
+                                        <div class="card-price">৳${post.price}</div>
+                                        <button class="view-btn" onclick="openDetailsPage(${post.id}, 'id')">🛒</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        cardContainer.appendChild(card);
+                    });
+                }
+
+                if(savedTopups.length === 0) {
+                    document.getElementById('noTopupMessage').style.display = 'block';
+                } else {
+                    document.getElementById('noTopupMessage').style.display = 'none';
+                    savedTopups.forEach(pack => {
+                        const card = document.createElement('div');
+                        card.className = 'premium-card';
+                        card.innerHTML = `
+                            <div class="card-inner">
+                                <div class="topup-badge">TOPUP</div>
+                                <div class="img-container topup-img-fit"><img src="${pack.img}"></div>
+                                <div class="card-info-bar">
+                                    <div class="card-meta-details">
+                                        <div>Item: <span style="color:#00f0ff;">${pack.name}</span></div>
+                                        <div>Pack: <span>${pack.diamonds}</span></div>
+                                    </div>
+                                    <div class="card-bottom-row">
+                                        <div class="card-price">৳${pack.price}</div>
+                                        <button class="view-btn topup-blue-btn" onclick="openDetailsPage(${pack.id}, 'topup')">💎</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        topupContainer.appendChild(card);
+                    });
+                }
+                renderAdminList();
+                updateProfileStats();
+            }
+
+            window.openDetailsPage = function(id, type) {
+                const body = document.getElementById('modalDynamicBody');
+                const statusLabel = document.getElementById('modalStockStatus');
+                body.innerHTML = '';
+
+                if(type === 'id') {
+                    const post = savedPosts.find(p => p.id === id);
+                    if(!post) return;
+                    statusLabel.innerText = post.status === 'sold' ? "🚨 SOLD OUT" : "⚡ AVAILABLE";
+                    statusLabel.style.color = post.status === 'sold' ? "var(--neon-pink)" : "var(--price-green)";
+                    
+                    const postImages = post.images && post.images.length > 0 ? post.images : [post.img];
+                    let sliderImagesHTML = postImages.map(imgSrc => `<img src="${imgSrc}">`).join('');
+
+                    body.innerHTML = `
+                        <div class="slider-box-container">
+                            <div class="slider-box">${sliderImagesHTML}</div>
+                        </div>
+                        <div class="details-body">
+                            <div class="main-price" style="font-size:1.6rem; color:var(--price-green); margin-bottom:12px; font-weight:900;">৳${post.price}</div>
+                            <div class="desc-box">${post.desc}</div>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                                <a href="https://t.me/${post.telegram}" target="_blank" class="btn-contact btn-contact-tg" style="font-size:0.85rem; padding:12px;">Telegram</a>
+                                <a href="https://wa.me/${post.whatsapp}" target="_blank" class="btn-contact btn-contact-wa" style="font-size:0.85rem; padding:12px;">WhatsApp</a>
+                            </div>
+                        </div>
+                    `;
+                } else if(type === 'topup') {
+                    const pack = savedTopups.find(p => p.id === id);
+                    if(!pack) return;
+                    statusLabel.innerText = "💎 TOPUP INSTANT";
+                    statusLabel.style.color = "#00f0ff";
+
+                    body.innerHTML = `
+                        <div style="text-align:center; padding:15px 0;">
+                            <img src="${pack.img}" style="width:100px; height:100px; object-fit:contain;">
+                            <h3 style="margin-top:10px; color:#fff;">${pack.name}</h3>
+                            <p style="color:var(--price-green); font-size:1.4rem; font-weight:900; margin-top:5px;">৳${pack.price}</p>
+                        </div>
+                        <div class="desc-box">
+                            📌 <strong>অর্ডার করার নিয়মাবলি:</strong><br>
+                            ১. মোট দাম: <strong>৳${pack.price}</strong> (${pack.name})।<br>
+                            ২. নিচে দেওয়া পার্সোনাল বিকাশ/নগদ নম্বরে <strong>৳${pack.price}</strong> টাকা Send Money করুন।<br>
+                            👉 বিকাশ ও নগদ নম্বর: <strong style="color:var(--neon-pink); font-size:1.05rem;">01772386649</strong> (পার্সোনাল)<br>
+                            ৩. টাকা পাঠানোর পর নিচের ফর্মে আপনার প্লেয়ার তথ্য ও ট্রানজেকশন আইডি (TrxID) দিয়ে অর্ডারটি কনফার্ম করুন।
+                        </div>
+                        <div class="order-form">
+                            <h4>প্লেয়ার ইনফরমেশন দিন</h4>
+                            <div class="input-group">
+                                <label>প্লেয়ার ইউআইডি (Player UID)</label>
+                                <input type="number" id="custUID" placeholder="যেমন: 123456789" required>
+                            </div>
+                            <div class="input-group">
+                                <label>আইডির নাম (In-Game Name)</label>
+                                <input type="text" id="custName" placeholder="যেমন: SkyGamer" required>
+                            </div>
+                            <div class="input-group">
+                                <label>ট্রানজেকশন আইডি (Transaction ID / TrxID)</label>
+                                <input type="text" id="custTrxID" placeholder="যেমন: BKX5D8G9Z4" required>
+                            </div>
+                            <button class="submit-btn" style="background:var(--price-green); color:#fff; margin-top:5px;" onclick="submitTopupOrder(${pack.id})">কনফার্ম অর্ডার 🚀</button>
+                        </div>
+                    `;
+                }
+
+                const detailsPage = document.getElementById('detailsPage');
+                detailsPage.style.display = 'block';
+                setTimeout(() => { detailsPage.classList.add('slide-open'); }, 10);
+                document.body.style.overflow = 'hidden';
+            }
+
+            window.submitTopupOrder = function(packId) {
+                const uid = document.getElementById('custUID').value.trim();
+                const name = document.getElementById('custName').value.trim();
+                const trxId = document.getElementById('custTrxID').value.trim();
+                const pack = savedTopups.find(p => p.id === packId);
+
+                if(!uid || !name || !trxId) {
+                    alert('দয়া করে UID, গেম নেম এবং ট্রানজেকশন আইডি সঠিকভাবে পূরণ করুন!');
+                    return;
+                }
+
+                const orderObj = {
+                    id: Date.now(),
+                    packName: pack.name,
+                    diamonds: pack.diamonds,
+                    price: pack.price,
+                    uid: uid,
+                    gameName: name,
+                    trxId: trxId,
+                    status: 'pending'
+                };
+
+                savedOrders.push(orderObj);
+                localStorage.setItem('ff_orders_v4', JSON.stringify(savedOrders));
+
+                document.getElementById('detailsPage').classList.remove('slide-open');
+                setTimeout(() => { document.getElementById('detailsPage').style.display = 'none'; }, 400);
+                
+                document.getElementById('successAlert').style.display = 'flex';
+                updateProfileStats();
+            }
+
+            window.closeAlertPopup = function() {
+                document.getElementById('successAlert').style.display = 'none';
+                document.body.style.overflow = 'auto';
+                switchMainTab('orders');
+            }
+
+            function renderCustomerOrders() {
+                const container = document.getElementById('customerOrderList');
+                container.innerHTML = '';
+
+                if(savedOrders.length === 0) {
+                    container.innerHTML = `<div class="no-posts" style="position:static;">আপনার কোনো অর্ডার হিস্ট্রি নেই!</div>`;
+                    return;
+                }
+
+                savedOrders.forEach(order => {
+                    const box = document.createElement('div');
+                    box.className = 'manage-item';
+                    box.style.flexDirection = 'column';
+                    box.style.alignItems = 'flex-start';
+                    box.style.gap = '5px';
+                    
+                    const isPending = order.status === 'pending';
+
+                    box.innerHTML = `
+                        <div style="width:100%; display:flex; justify-content:space-between; align-items:center; border-bottom:1px dashed #334155; padding-bottom:5px;">
+                            <strong style="color:#00f0ff; font-size:0.9rem;">${order.packName}</strong>
+                            <span style="background:${isPending ? '#eab308' : '#22c55e'}; color:${isPending ? '#000' : '#fff'}; font-size:0.68rem; padding:3px 8px; border-radius:6px; font-weight:bold;">
+                                ${order.status.toUpperCase()}
+                            </span>
+                        </div>
+                        <div style="font-size:0.8rem; color:#94a3b8;">UID: <span style="color:#fff; font-weight:bold;">${order.uid}</span> | Name: <span style="color:#fff;">${order.gameName}</span></div>
+                        <div style="font-size:0.8rem; color:#cbd5e1;">TrxID: <span style="color:var(--neon-pink); font-weight:bold;">${order.trxId || 'N/A'}</span></div>
+                        <div style="font-size:0.8rem; color:var(--price-green); font-weight:bold;">Price: ৳${order.price}</div>
+                    `;
+                    container.appendChild(box);
+                });
+            }
+
+            function renderAdminList() {
+                const list = document.getElementById('adminDynamicList');
+                list.innerHTML = '';
+
+                if(activeAdminTab === 'id') {
+                    if(savedPosts.length === 0) { list.innerHTML = '<p style="color:var(--text-muted); padding:10px;">কোনো আইডি পোস্ট নেই।</p>'; return; }
+                    savedPosts.forEach(post => {
+                        const item = document.createElement('div');
+                        item.className = 'manage-item';
+                        item.innerHTML = `
+                            <div><strong>Lv. ${post.level} - ৳${post.price}</strong><br><span style="font-size:0.75rem; color:#94a3b8;">Status: ${post.status}</span></div>
+                            <div class="manage-btns">
+                                <button type="button" style="background:#4b5563;" onclick="toggleIdStock(${post.id})">Status</button>
+                                <button type="button" class="btn-del" onclick="deleteIdPost(${post.id})">Delete</button>
+                            </div>
+                        `;
+                        list.appendChild(item);
+                    });
+                } else if(activeAdminTab === 'topup') {
+                    if(savedTopups.length === 0) { list.innerHTML = '<p style="color:var(--text-muted); padding:10px;">কোনো ডায়মন্ড পোস্ট নেই।</p>'; return; }
+                    savedTopups.forEach(pack => {
+                        const item = document.createElement('div');
+                        item.className = 'manage-item';
+                        item.innerHTML = `
+                            <div><strong>${pack.name}</strong><br><span style="font-size:0.75rem; color:var(--price-green); font-weight:bold;">৳${pack.price}</span></div>
+                            <div class="manage-btns">
+                                <button type="button" class="btn-del" onclick="deleteTopupPost(${pack.id})">Delete</button>
+                            </div>
+                        `;
+                        list.appendChild(item);
+                    });
+                } else if(activeAdminTab === 'orders') {
+                    // অ্যাডমিন প্যানেলে শুধুমাত্র সেই অর্ডারগুলো দেখাবে যা হাইড করা হয়নি
+                    const visibleOrders = savedOrders.filter(o => !hiddenAdminOrders.includes(o.id));
+                    
+                    if(visibleOrders.length === 0) { list.innerHTML = '<p style="color:var(--text-muted); padding:10px;">কোনো অর্ডার কাস্টমার সাবমিট করেনি বা সব হাইড করা।</p>'; return; }
+                    visibleOrders.forEach(order => {
+                        const item = document.createElement('div');
+                        item.className = 'manage-item';
+                        item.style.flexDirection = 'column';
+                        item.style.alignItems = 'flex-start';
+                        item.style.gap = '6px';
+                        item.innerHTML = `
+                            <div style="width:100%; border-bottom:1px solid #334155; padding-bottom:4px;">
+                                <strong>📦 ${order.packName} (৳${order.price})</strong>
+                            </div>
+                            <div style="font-size:0.82rem;">UID: <span style="color:#00f0ff; font-weight:bold;">${order.uid}</span> | গেম নেম: <span style="color:#fff; font-weight:bold;">${order.gameName}</span></div>
+                            <div style="font-size:0.82rem; color:#cbd5e1;">TrxID: <span style="color:var(--neon-pink); font-weight:bold;">${order.trxId || 'N/A'}</span></div>
+                            <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+                                <span style="font-size:0.75rem; font-weight:bold; color:${order.status==='pending'?'#eab308':'#22c55e'}">অবস্থা: ${order.status.toUpperCase()}</span>
+                                <div class="manage-btns">
+                                    <button class="btn-status-success" onclick="updateOrderStatus(${order.id}, 'success')">✔ Success</button>
+                                    <button class="btn-status-pending" onclick="updateOrderStatus(${order.id}, 'pending')">⏳ Pending</button>
+                                    <button class="btn-del" style="padding:4px 8px;" onclick="deleteOrder(${order.id})">✕</button>
+                                </div>
+                            </div>
+                        `;
+                        list.appendChild(item);
+                    });
+                }
+            }
+
+            window.toggleIdStock = function(id) {
+                const post = savedPosts.find(p => p.id === id);
+                if(post) { post.status = post.status === 'sold' ? 'available' : 'sold'; localStorage.setItem('ff_posts_v4', JSON.stringify(savedPosts)); renderApp(); }
+            }
+            window.deleteIdPost = function(id) {
+                if(confirm('আইডি পোস্টটি ডিলিট করতে চান?')) { savedPosts = savedPosts.filter(p => p.id !== id); localStorage.setItem('ff_posts_v4', JSON.stringify(savedPosts)); renderApp(); }
+            }
+            window.deleteTopupPost = function(id) {
+                if(confirm('ডায়মন্ড প্যাকেজটি ডিলিট করতে চান?')) { savedTopups = savedTopups.filter(p => p.id !== id); localStorage.setItem('ff_topups_v4', JSON.stringify(savedTopups)); renderApp(); }
+            }
+            window.updateOrderStatus = function(id, status) {
+                const order = savedOrders.find(o => o.id === id);
+                if(order) { order.status = status; localStorage.setItem('ff_orders_v4', JSON.stringify(savedOrders)); renderAdminList(); }
+            }
+            // অর্ডার ডিলিট বাটনের নতুন লজিক: মেইন অ্যারে থেকে মুছবে না, শুধু অ্যাডমিন থেকে হাইড হবে
+            window.deleteOrder = function(id) {
+                if(confirm('অর্ডারটি অ্যাডমিন প্যানেল থেকে কেটে দিতে চান? (ইউজারের আইডি থেকে কাটবে না)')) { 
+                    hiddenAdminOrders.push(id); 
+                    localStorage.setItem('admin_hidden_orders_v4', JSON.stringify(hiddenAdminOrders)); 
+                    renderAdminList(); 
+                }
+            }
+
+            function applyIdSearchFilter() {
+                const cards = document.getElementById('cardContainer').querySelectorAll('.premium-card');
+                let val = universalSearch.value.toLowerCase();
+                let match = 0;
+                cards.forEach(card => {
+                    if(val === "" || card.getAttribute('data-search').includes(val)) { card.style.display = 'flex'; match++; }
+                    else card.style.display = 'none';
+                });
+                document.getElementById('noPostMessage').style.display = match === 0 ? 'block' : 'none';
+            }
+
+            document.getElementById('btnPageBack').addEventListener('click', () => {
+                document.getElementById('detailsPage').classList.remove('slide-open');
+                setTimeout(() => { document.getElementById('detailsPage').style.display = 'none'; document.body.style.overflow = 'auto'; }, 400);
+            });
+        });
+    </script>
+</body>
+                                         </html>
