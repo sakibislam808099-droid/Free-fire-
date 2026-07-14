@@ -210,20 +210,22 @@
         }
         .profile-avatar-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
         .profile-name { font-size: 1.3rem; font-weight: 900; color: #fff; letter-spacing: 0.5px; }
-        .profile-tag { font-size: 0.75rem; color: var(--neon-blue); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+        .profile-username { font-size: 0.85rem; color: #94a3b8; font-weight: 500; margin-top: 2px; }
+        .profile-tag { font-size: 0.75rem; color: var(--neon-blue); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
         
         /* ওয়ালেট ও ব্যালেন্স গ্রিড */
         .wallet-container {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px;
         }
         .wallet-box {
             background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px; padding: 15px; text-align: center; backdrop-filter: blur(5px);
+            border-radius: 16px; padding: 12px 6px; text-align: center; backdrop-filter: blur(5px);
         }
-        .wallet-box-title { font-size: 0.75rem; color: #94a3b8; font-weight: bold; text-transform: uppercase; margin-bottom: 4px; }
-        .wallet-box-value { font-size: 1.3rem; font-weight: 900; }
-        .val-balance { color: var(--price-green); }
-        .val-orders { color: var(--neon-pink); }
+        .wallet-box-title { font-size: 0.68rem; color: #94a3b8; font-weight: bold; text-transform: uppercase; margin-bottom: 4px; }
+        .wallet-box-value { font-size: 1.15rem; font-weight: 900; }
+        .val-orders { color: #ffffff; }
+        .val-success { color: var(--price-green); }
+        .val-pending { color: #eab308; }
 
         /* প্রোফাইল মেনু অপশন */
         .profile-menu-list { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
@@ -317,13 +319,11 @@
 </head>
 <body>
 
-    <!-- 🎈 লাইভ রঙিন বাবল কন্টেইনার -->
     <ul class="bg-bubbles">
         <li></li><li></li><li></li><li></li><li></li>
         <li></li><li></li><li></li><li></li><li></li>
     </ul>
 
-    <!-- 🎬 স্প্ল্যাশ স্ক্রিন -->
     <div id="splash-screen">
         <div class="splash-logo-box">
             <img src="https://i.postimg.cc/Hk5TXLFB/images-(1).jpg" alt="Logo">
@@ -332,7 +332,6 @@
         <div class="splash-loader"></div>
     </div>
 
-    <!-- 📱 ফিক্সড ৪-বাটন বটম নেভিগেশন -->
     <div class="bottom-nav" id="bottomNav" style="display: none;">
         <div class="nav-item active" id="navMarket" onclick="switchMainTab('market')">
             <span class="nav-icon">🛒</span>
@@ -352,7 +351,6 @@
         </div>
     </div>
 
-    <!-- 🛒 ১. মার্কেটপ্লেস পেজ -->
     <div class="main-content" id="market-view">
         <div class="app-header">
             <div class="header-brand">
@@ -379,7 +377,6 @@
         <div class="no-posts" id="noPostMessage">কোনো আইডি বর্তমানে স্টকে নেই!</div>
     </div>
 
-    <!-- 💎 ২. টপ আপ সেকশন -->
     <div class="main-content" id="topup-view">
         <div class="app-header">
             <div class="header-brand">
@@ -396,7 +393,6 @@
         <div class="no-posts" id="noTopupMessage">কোনো ডায়মন্ড প্যাকেজ উপলব্ধ নেই!</div>
     </div>
 
-    <!-- 🤝 ৩. আইডি বিক্রি করার পেজ -->
     <div class="main-content" id="sell-view">
         <div class="app-header">
             <div class="header-brand">
@@ -408,12 +404,10 @@
             <span class="sell-icon">🤝</span>
             <h3 class="sell-title">আপনার আইডিটি বিক্রি করতে চান?</h3>
             <p class="sell-desc">নিরাপদ ও দ্রুততম সময়ে ভালো দামে আপনার ফ্রি ফায়ার আইডি বিক্রি করতে আমাদের সাথে যোগাযোগ করুন।</p>
-            <a href="https://t.me/YourTelegram" target="_blank" class="btn-contact btn-contact-tg">Telegram মেসেজ দিন</a>
-            <a href="https://wa.me/8801700000000" target="_blank" class="btn-contact btn-contact-wa">WhatsApp মেসেজ দিন</a>
+            <a href="https://t.me/RS_GAMING_RAKIB_OWNER" target="_blank" class="btn-contact btn-contact-tg">টেলিগ্রামে মেসেজ দিন</a>
         </div>
     </div>
 
-    <!-- 👤 ৪. ইউজার প্রোফাইল পেজ -->
     <div class="main-content" id="profile-view">
         <div class="app-header">
             <div class="header-brand">
@@ -422,28 +416,30 @@
             </div>
         </div>
 
-        <!-- প্রিমিয়াম প্রোফাইল কার্ড -->
         <div class="profile-card">
             <div class="profile-avatar-box">
                 <img id="userAvatar" src="https://i.postimg.cc/Hk5TXLFB/images-(1).jpg" alt="User Avatar">
             </div>
             <div class="profile-name" id="profileUserName">Telegram User</div>
+            <div class="profile-username" id="profileTelegramTag">@username</div>
             <div class="profile-tag">Verified Customer</div>
 
-            <!-- ব্যালেন্স এবং মোট অর্ডার বক্স -->
             <div class="wallet-container">
                 <div class="wallet-box">
-                    <div class="wallet-box-title">মোট ব্যালেন্স</div>
-                    <div class="wallet-box-value val-balance">৳<span id="profileBalance">0.00</span></div>
+                    <div class="wallet-box-title">মোট অর্ডার</div>
+                    <div class="wallet-box-value val-orders"><span id="profileTotalOrders">0</span></div>
                 </div>
                 <div class="wallet-box">
-                    <div class="wallet-box-title">মোট অর্ডার</div>
-                    <div class="wallet-box-value val-orders"><span id="profileTotalOrders">0</span>টি</div>
+                    <div class="wallet-box-title">সাকসেস</div>
+                    <div class="wallet-box-value val-success"><span id="profileSuccessOrders">0</span></div>
+                </div>
+                <div class="wallet-box">
+                    <div class="wallet-box-title">পেন্ডিং</div>
+                    <div class="wallet-box-value val-pending"><span id="profilePendingOrders">0</span></div>
                 </div>
             </div>
         </div>
 
-        <!-- কুইক লিংকস -->
         <div class="section-heading">⚙️ Quick <span>Links</span></div>
         <div class="profile-menu-list">
             <div class="profile-menu-item" onclick="switchMainTab('orders')">
@@ -454,14 +450,13 @@
                 <span>💎 ডায়মন্ড টপ-আপ করুন</span>
                 <span>➔</span>
             </div>
-            <a href="https://t.me/YourTelegramSupport" target="_blank" class="profile-menu-item">
+            <a href="https://t.me/RS_GAMING_RAKIB_OWNER" target="_blank" class="profile-menu-item">
                 <span>🎧 ২৪/৭ লাইভ সাপোর্ট</span>
                 <span>➔</span>
             </a>
         </div>
     </div>
 
-    <!-- 📋 ৫. অর্ডার ট্র্যাকিং পেজ -->
     <div class="main-content" id="orders-view">
         <div class="app-header">
             <div class="header-brand">
@@ -473,7 +468,6 @@
         <div id="customerOrderList" style="display: flex; flex-direction: column; gap: 12px;"></div>
     </div>
 
-    <!-- 📋 ৬. প্রিমিয়াম পপআপ উইন্ডো -->
     <div class="details-page" id="detailsPage">
         <div class="details-container">
             <div class="drag-handle"></div>
@@ -485,7 +479,6 @@
         </div>
     </div>
 
-    <!-- 🔔 ৭. সফল অর্ডারের পপআপ মেসেজ -->
     <div class="alert-popup" id="successAlert">
         <div class="alert-box">
             <span class="alert-icon">✔</span>
@@ -494,7 +487,6 @@
         </div>
     </div>
 
-    <!-- 🔒 ৮. অ্যাডমিন কন্ট্রোল সেন্টার -->
     <div id="admin-panel">
         <div class="app-header">
             <div class="app-title" style="color:var(--neon-pink);">Admin Control Center</div>
@@ -545,7 +537,6 @@
         </div>
     </div>
 
-    <!-- 🧠 জাভাস্ক্রিপ্ট ইঞ্জিন -->
     <script>
         window.addImageInputField = function() {
             const container = document.getElementById('imgFieldsContainer');
@@ -581,6 +572,11 @@
                     const user = webApp.initDataUnsafe ? webApp.initDataUnsafe.user : null;
                     if (user) {
                         document.getElementById('profileUserName').innerText = (user.first_name + " " + (user.last_name || "")).trim();
+                        if (user.username) {
+                            document.getElementById('profileTelegramTag').innerText = "@" + user.username;
+                        } else {
+                            document.getElementById('profileTelegramTag').innerText = "";
+                        }
                         if (user.photo_url) {
                             document.getElementById('userAvatar').src = user.photo_url;
                         }
@@ -625,8 +621,12 @@
 
             function updateProfileStats() {
                 document.getElementById('profileTotalOrders').innerText = savedOrders.length;
-                let currentBalance = localStorage.getItem('user_wallet_balance') || "0.00";
-                document.getElementById('profileBalance').innerText = parseFloat(currentBalance).toFixed(2);
+                
+                let successCount = savedOrders.filter(o => o.status === 'success').length;
+                let pendingCount = savedOrders.filter(o => o.status === 'pending').length;
+                
+                document.getElementById('profileSuccessOrders').innerText = successCount;
+                document.getElementById('profilePendingOrders').innerText = pendingCount;
             }
 
             const universalSearch = document.getElementById('universalSearch');
@@ -1051,4 +1051,4 @@
         });
     </script>
 </body>
-                                         </html>
+</html>
